@@ -316,7 +316,7 @@ return{set:function(a){items=a;el.scrollTop=0;paint(true)},refresh:function(){pa
 var gridV,pV,sV;
 function qtyIn(id){for(var i=0;i<cart.length;i++)if(cart[i].id==id)return cart[i].q;return 0}
 function drawCard(p,pos){var q=qtyIn(p.id),im=img(p);return '<div class="card'+(q?" in":"")+'" data-id="'+p.id+'" style="'+pos+'"><div class="ph" style="'+(im?"background-image:url("+im+")":"")+'"><span class="no">#'+p.id+'</span><span class="qb">'+q+'</span><span class="pp">'+(parseFloat(p.price)>0?fmt(p.price)+' ج':'بدون سعر')+'</span></div><div class="tx"><b>'+esc(p.name)+'</b></div></div>'}
-function drawRow(p,pos){var im=img(p);return '<div class="row" data-id="'+p.id+'" style="'+pos+'"><div class="th" style="'+(im?"background-image:url("+im+")":"")+'"></div><div class="m"><b>'+esc(p.name)+' <small>#'+p.id+'</small></b><small>'+esc(p.cat||"")+' · باركود '+esc(bcOf(p))+'</small></div><div class="pr">'+fmt(p.price)+' ج</div></div>'}
+function drawRow(p,pos){var im=img(p);return '<div class="row" data-id="'+p.id+'" style="'+pos+'"><div class="th" style="'+(im?"background-image:url("+im+")":"")+'"></div><div class="m"><b>'+esc(p.name)+' <small>#'+p.id+'</small></b><small>'+esc(p.cat||"")+' · باركود '+esc(bcOf(p))+'</small></div><div class="pr">'+(parseFloat(p.price)>0?fmt(p.price)+' ج':'بدون سعر')+'</div></div>'}
 function match(p,t){if(!t)return true;t=t.trim().toLowerCase();return (p.name+" "+p.id+" "+(p.cat||"")+" "+bcOf(p)+" "+(p.codes||[]).join(" ")).toLowerCase().indexOf(t)>=0}
 function filt(){var a=P.filter(function(p){return !p.off&&(cat==="الكل"||p.cat===cat)&&match(p,term)});gridV.set(a)}
 /* ---------- cart ---------- */
@@ -571,7 +571,7 @@ $("#elS").onclick=sv;[q,p].forEach(function(x){x.onkeydown=function(e){if(e.key=
 $("#elO").onclick=function(){p.value=op;tt()};$("#elD").onclick=function(){cart.splice(i,1);closeM();renderCart()}}
 $("#lines").addEventListener("click",function(e){var m=e.target.closest("[data-e]");if(m)editLine(+m.dataset.e)});
 /* item lookup: price, movement history */
-function lkRow(p){var im=img(p);return '<div class="lkrow" data-p="'+p.id+'"><div class="th" style="'+(im?"background-image:url("+im+")":"")+'"></div><div class="m"><b>'+esc(p.name)+' <small>#'+p.id+'</small></b><small>'+esc(p.cat||"")+(p.off?" · مخفي":"")+'</small></div><div class="pr">'+fmt(p.price)+' ج</div></div>'}
+function lkRow(p){var im=img(p);return '<div class="lkrow" data-p="'+p.id+'"><div class="th" style="'+(im?"background-image:url("+im+")":"")+'"></div><div class="m"><b>'+esc(p.name)+' <small>#'+p.id+'</small></b><small>'+esc(p.cat||"")+(p.off?" · مخفي":"")+'</small></div><div class="pr">'+(parseFloat(p.price)>0?fmt(p.price)+' ج':'بدون سعر')+'</div></div>'}
 function lookup(pre){modal("استعلام عن صنف",'<input id="lkq" type="search" placeholder="اسم الصنف أو الباركود أو رقمه" autocomplete="off"><div id="lkr" class="lkl"></div>');
 var q=$("#lkq"),out=$("#lkr"),cur=[];setTimeout(function(){q.focus()},60);
 function res(){var t=q.value.trim();if(!t){cur=[];out.innerHTML='<div class="empty">اكتب اسم الصنف أو اسكن الباركود.</div>';return}
