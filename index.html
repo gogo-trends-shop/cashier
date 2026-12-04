@@ -33,6 +33,13 @@ header{flex-wrap:wrap;row-gap:6px}
 header .nm{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #syn,#today{flex:none}
 #who{flex:none;color:var(--cream);font-size:13px;font-weight:800;white-space:nowrap;max-width:104px;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.ivr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ivr .m{flex:1;min-width:0}
+.ivr .m b{display:block;font-size:15px}
+.ivr .m small{color:var(--rose2);font-size:12px}
+.ivr .pr{font-weight:900;color:var(--rose2);white-space:nowrap}
+.ivr.void{opacity:.6}
+#ivList{margin-top:8px}
 #bye{flex:none;background:var(--gold);color:var(--ink);border:2px solid var(--cream);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;box-shadow:none;min-height:36px;line-height:1.1;white-space:nowrap}
 @media (max-width:430px){header .sp{display:none}header .nm{font-size:19px}header .nm small{font-size:11px}}
 @media (min-width:900px){#more .pg,#rep .pg{max-width:900px;margin-left:auto;margin-right:auto}#more .acts{display:flex;flex-wrap:wrap;gap:8px}#more .acts button{flex:0 1 auto;min-width:170px;max-width:340px}}
@@ -277,6 +284,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
   <section class="view" id="rep">
     <div class="pg" id="repPg">
       <div class="dt"><button id="dPrev">‹</button><input type="date" id="dIn"><button id="dNext">›</button></div>
+      <div class="acts" style="margin-bottom:8px"><button id="ivGo" class="gold">الفواتير المحفوظة</button></div>
       <div class="stats">
         <div class="st hl"><small>إجمالي اليوم</small><b id="rTot">0</b></div>
         <div class="st"><small>عدد البيعات</small><b id="rCnt">0</b></div>
@@ -297,9 +305,19 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
     <div class="bar"><input id="pq" type="search" placeholder="ابحث في الأصناف" autocomplete="off"><button id="pAdd" class="pri">+ صنف جديد</button><button id="pBc">طباعة باركود</button></div>
     <div class="vs" id="pList"><div class="in"></div></div>
   </section>
+  <section class="view" id="inv">
+    <div class="pg">
+      <div class="dt"><button id="ivPrev">‹</button><input type="date" id="ivDay"><button id="ivNext">›</button></div>
+      <div class="acts" style="margin-bottom:8px"><button id="ivToday" class="gold">النهاردة</button><button id="ivBack">رجوع</button></div>
+      <input id="ivQ" type="search" placeholder="رقم الفاتورة" autocomplete="off" style="margin-bottom:8px">
+      <div class="st"><small>عدد الفواتير</small><b id="ivCnt" style="font-size:18px">0</b> <small style="display:inline">الإجمالي</small> <b id="ivSum" style="font-size:18px">0</b></div>
+      <div id="ivList"></div>
+    </div>
+  </section>
   <section class="view" id="more">
     <div class="pg">
       <div class="st"><small>الأصناف</small><b id="mP">0</b> <small style="display:inline">صنف</small> &nbsp; <small style="display:inline">الفواتير المحفوظة</small> <b id="mS" style="font-size:20px">0</b></div>
+      <div class="acts" style="margin-top:8px"><button id="ivGo2" class="gold">الفواتير المحفوظة</button></div>
       <h4>العملاء</h4><div class="acts"><button id="custBtn" class="gold">العملاء والحسابات</button></div>
       <h4>نسخة احتياطية</h4>
       <div class="acts"><button id="bkExp" class="gold">حفظ نسخة احتياطية</button><button id="bkImp">استرجاع نسخة</button></div>
@@ -403,6 +421,42 @@ return '<div id="rcpt">'+hd+'<hr><div class="sm"><span>فاتورة رقم '+dn(
 function modal(title,body,wide){$("#box").innerHTML='<div class="hd"><span>'+title+'</span><button id="mx">×</button></div><div class="bd">'+body+'</div>';$("#mask").classList.add("on");$("#mx").onclick=closeM}
 function closeM(){$("#mask").classList.remove("on")}
 $("#mask").addEventListener("click",function(e){if(e.target.id==="mask")closeM()});
+var invDay=null;
+function invRender(){
+  var dEl=document.getElementById("ivDay"),d=(invDay||dayKey());
+  invDay=d; if(dEl)dEl.value=d;
+  getAll("sales").then(function(ss){
+    ss=ss||[];
+    if(!isOwner())ss=ss.filter(function(s){return s.by&&SESS&&s.by===SESS.uid});
+    var q=((document.getElementById("ivQ")||{}).value||"").trim();
+    var rows=q?ss.filter(function(s){return String(sn(s)).indexOf(q)>=0}):ss.filter(function(s){return s.day===d});
+    rows.sort(function(a,b){return b.ts-a.ts});
+    var cnt=0,tot=0;
+    rows.forEach(function(s){if(!s.void){cnt++;tot+=s.total}});
+    var c=document.getElementById("ivCnt"),m=document.getElementById("ivSum");
+    if(c)c.textContent=cnt; if(m)m.textContent=fmt(tot)+" \u062c";
+    var box=document.getElementById("ivList"); if(!box)return;
+    if(!rows.length){box.innerHTML='<div class="empty">\u0645\u0641\u064a\u0634 \u0641\u0648\u0627\u062a\u064a\u0631 \u0641\u064a \u0627\u0644\u064a\u0648\u0645 \u062f\u0647.</div>';return}
+    box.innerHTML=rows.map(function(s){
+      var dd=new Date(s.ts);
+      var meta=[pad(dd.getHours())+":"+pad(dd.getMinutes())];
+      meta.push(PMN[s.pm]||s.pm||"");
+      if(s.dbt)meta.push("\u0622\u062c\u0644");
+      if(s.ret)meta.push("\u0645\u0631\u062a\u062c\u0639");
+      if(s.void)meta.push("\u0645\u0644\u063a\u0627\u0629");
+      var n=0;(s.items||[]).forEach(function(l){n+=Math.abs(l.q||0)});
+      return '<div class="ivr'+(s.void?" void":"")+'" data-s="'+s.id+'"><div class="m"><b>\u0641\u0627\u062a\u0648\u0631\u0629 '+dn(s)+'</b><small>'+meta.join(" \u00b7 ")+' \u00b7 '+n+' \u0642\u0637\u0639\u0629</small></div><div class="pr">'+fmt(s.total)+' \u062c</div></div>'
+    }).join("");
+  }).catch(function(e){var box=document.getElementById("ivList");if(box)box.innerHTML='<div class="empty">'+esc(String((e&&e.message)||e))+'</div>'});
+}
+function invOpen(id){
+  getAll("sales").then(function(ss){
+    var s=(ss||[]).filter(function(x){return x.id===id})[0];
+    if(!s){toast("\u0627\u0644\u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u0634 \u0645\u0648\u062c\u0648\u062f\u0629");return}
+    if(!isOwner()&&!(s.by&&SESS&&s.by===SESS.uid)){toast("\u0627\u0644\u0641\u0627\u062a\u0648\u0631\u0629 \u062f\u064a \u0645\u0634 \u0628\u062a\u0627\u0639\u062a\u0643");return}
+    showSale(s);
+  });
+}
 function showSale(s,fromPay){var rt=fromPay==="ret",ex=s.mode==="exchange",ck='<div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>';modal((s.ret?(ex?"استبدال ":"مرتجع "):"فاتورة ")+dn(s),(rt?ck+(ex?"اتسجّل الاستبدال · رصيد "+fmt(-s.total-(s.dbr||0))+" ج"+(s.dbr?" (واتخصم "+fmt(s.dbr)+" ج من دين "+esc(s.cn||"")+")":"")+". ضيف الأصناف الجديدة":"اتسجّل المرتجع · رجّع للعميل كاش "+fmt(-s.total-(s.dbr||0))+" ج"+(s.dbr?" · واتخصم "+fmt(s.dbr)+" ج من دين "+esc(s.cn||""):""))+'</span></div>':fromPay?ck+'تمت العملية'+(s.paid&&s.paid>=s.total-(s.cr||0)?" · الباقي "+fmt(s.paid-(s.total-(s.cr||0)))+" ج":"")+'</span></div>':"")+receipt(s)+'<div class="acts"><button id="rp" class="pri">طباعة</button>'+(s.void||s.ret||fromPay?'':'<button id="rv" class="bad">مرتجع</button>')+'<button id="rc">إغلاق</button></div>');
 $("#rp").onclick=function(){window.print()};$("#rc").onclick=closeM;
 if($("#rv"))$("#rv").onclick=function(){retFlow(s)}}
@@ -718,7 +772,20 @@ $("#lkBtn").onclick=function(){lookup()};
 
 /* ---------- nav & events ---------- */
 function view(v){document.querySelectorAll(".view").forEach(function(x){x.classList.toggle("on",x.id===v)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
-if(v==="rep"){repDay=repDay||dayKey();report()}if(v==="prd")plist();if(v==="more")more();if(v==="sell")gridV.refresh()}
+if(v==="rep"){repDay=repDay||dayKey();report()}
+if(v==="inv"){invDay=invDay||dayKey();invRender()}if(v==="prd")plist();if(v==="more")more();if(v==="sell")gridV.refresh()}
+(function(){
+ function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn}
+ on("ivGo",function(){view("inv")}); on("ivGo2",function(){view("inv")});
+ on("ivBack",function(){view("rep")});
+ on("ivToday",function(){invDay=dayKey();invRender()});
+ on("ivPrev",function(){invDay=shift(invDay||dayKey(),-1);invRender()});
+ on("ivNext",function(){invDay=shift(invDay||dayKey(),1);invRender()});
+ var dv=document.getElementById("ivDay"); if(dv)dv.onchange=function(){invDay=this.value||dayKey();invRender()};
+ var q=document.getElementById("ivQ"); if(q){var t;q.oninput=function(){clearTimeout(t);t=setTimeout(invRender,180)}}
+ var l=document.getElementById("ivList");
+ if(l)l.addEventListener("click",function(e){var r=e.target.closest("[data-s]");if(r)invOpen(r.getAttribute("data-s"))});
+})();
 document.querySelector("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)view(b.dataset.v)});
 $("#chips").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;chips();filt()});
 var qt;$("#q").addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(function(){term=$("#q").value;filt()},120)});
