@@ -1,4 +1,4 @@
-var V="jojo-pos-v3",A=["./","index.html","ph1.js","ph2.js","ph3.js","ph4.js","ph5.js","ph6.js","ph7.js","icon.svg","manifest.webmanifest"];
+var V="jojo-pos-v4",A=["./","index.html","ph1.js","ph2.js","ph3.js","ph4.js","ph5.js","ph6.js","ph7.js","icon.svg","manifest.webmanifest"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(A)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(m){var n=fetch(e.request).then(function(r){if(r&&r.ok){var c=r.clone();caches.open(V).then(function(x){x.put(e.request,c)})}return r}).catch(function(){return m});return m||n}))});
