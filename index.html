@@ -25,7 +25,7 @@ button.ghost{box-shadow:none;border-width:2px}
 input,select{width:100%;border:3px solid var(--ink);border-radius:var(--r);padding:10px 12px;background:#fff;font-weight:700;outline:none}
 input:focus,select:focus{border-color:var(--rose)}
 #app{height:100%;display:flex;flex-direction:column}
-header{background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:4px solid var(--rose)}
+header{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:4px solid var(--rose)}
 header img{width:48px;height:48px;flex:none;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 header .nm{font-size:21px;font-weight:900;letter-spacing:.3px;line-height:1.1}
 header .nm small{display:block;font-size:12px;color:#fff;font-weight:800;letter-spacing:1px}
@@ -327,7 +327,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
 if(window.__NOAPP)return;var $=function(s){return document.querySelector(s)};
 var DEF=[[1,"إكسسوارات استانلس",120,"استانلس"],[2,"إكسسوارات استانلس",80,"استانلس"],[3,"إكسسوارات استانلس",130,"استانلس"],[4,"إكسسوارات استانلس",90,"استانلس"],[5,"باديكير",25,"باديكير"],[6,"فراشي شعر",30,"باديكير"],[7,"ميك اب",70,"ميك اب"],[8,"بوكس هدايا",380,"هدايا"],[9,"بوكس هدايا",380,"هدايا"],[10,"شنط هدايا كريسماس",35,"هدايا"],[11,"دهب صيني",100,"دهب صيني"],[12,"دهب صيني",130,"دهب صيني"],[13,"دهب صيني",120,"دهب صيني"],[14,"دهب صيني",150,"دهب صيني"],[15,"توك شعر",25,"توك"],[16,"توك شعر",20,"توك"],[17,"توك شعر",25,"توك"],[18,"ساعة وإسورة",200,"ساعات"],[19,"ساعة وإسورة",180,"ساعات"],[20,"ساعة وإسورة",200,"ساعات"],[21,"ميك اب",80,"ميك اب"],[22,"ميك اب",60,"ميك اب"],[23,"ميك اب",90,"ميك اب"],[24,"ميك اب",100,"ميك اب"],[25,"مرايات صغيرة",75,"باديكير"],[26,"برفانات",200,"برفانات"],[27,"برفانات كوكو سبراي",90,"برفانات"],[28,"ريموت كار موديل",400,"ألعاب"],[29,"عروسة بيبي",200,"ألعاب"],[30,"عربية بن تن",300,"ألعاب"],[31,"لعبة صيد السمك",150,"ألعاب"],[32,"ترابيزة بلياردو",400,"ألعاب"],[33,"أدوات سيليكون للمطبخ",200,"منزلي"],[34,"مجات قلوب",200,"منزلي"],[35,"حامل سكاكين",300,"منزلي"],[36,"طقم سفرة وفوط",250,"منزلي"],[37,"حفلة يونيكورن",300,"حفلات"],[38,"حفلة ستيتش",250,"حفلات"],[39,"لوازم حفلات",200,"حفلات"],[40,"بيكاتشو",200,"دباديب"],[41,"راكون",200,"دباديب"],[42,"بطريق",150,"دباديب"],[43,"ستيتش",250,"دباديب"]];
 var NEWP=[{id:44,name:"اسورة استانلس",price:50,cat:"استانلس",barcode:"11111113020",img:"44"},{id:45,name:"اسورة استانلس 100",price:100,cat:"استانلس",barcode:"11111112477",img:"45"},{id:46,name:"ماسكارا مايت سينما",price:130,cat:"ميك اب",barcode:"6222045500381",img:"46"}];
-$("#hl").src=LOGO;
+$("#hl").src=LOGO;var __hd=document.querySelector("header");if(__hd){__hd.addEventListener("contextmenu",function(e){e.preventDefault()});__hd.addEventListener("dragstart",function(e){e.preventDefault()})}
 var DEFSET={name:"GOGO TRENDS",phone:"01282772931",foot:"شكراً لتعاملكم مع GOGO TRENDS",wallet:"01215073223",addr:"الاسماعيلية - فايد - شارع المحطة",mgr:"أ. مينا ناجي"};
 function lg(t){return String(t==null?"":t).replace(/جوجو تريندز/g,"GOGO TRENDS")}
 /* ---------- IndexedDB ---------- */
