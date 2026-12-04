@@ -220,6 +220,7 @@ h4{margin:6px 0 0;font-size:16px}
       <div><label>رقم الواتساب</label><input id="sPhone" inputmode="tel"></div>
       <div><label>الجملة اللي تحت الفاتورة</label><input id="sFoot"></div>
       <button id="sSave" class="pri">حفظ</button>
+      <button id="upd" class="gold">تحديث البرنامج لآخر نسخة</button><div class="st"><small>النسخة</small><b style="font-size:16px">v5 · باركود</b></div>
       <div class="st"><small>التخزين</small><b id="mStore" style="font-size:16px">...</b></div>
     </div>
   </section>
@@ -371,6 +372,7 @@ $("#pay").onclick=pay;
 $("#dIn").onchange=function(){if(this.value){repDay=this.value;report()}};
 $("#dPrev").onclick=function(){repDay=shift(repDay,-1);report()};$("#dNext").onclick=function(){repDay=shift(repDay,1);report()};
 $("#days").addEventListener("click",function(e){var d=e.target.closest("[data-d]");if(d){repDay=d.dataset.d;report();$("#repPg").scrollTop=0}});
+$("#upd").onclick=function(){var go=function(){location.reload()};if(!window.caches){go();return}caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).then(go,go)};
 $("#bkExp").onclick=backup;$("#bkNow").onclick=backup;$("#csvExp").onclick=csv;
 $("#bkImp").onclick=function(){$("#bkFile").click()};$("#bkFile").onchange=function(){if(this.files[0])restore(this.files[0])};
 $("#sSave").onclick=function(){SET={name:$("#sName").value.trim()||DEFSET.name,phone:$("#sPhone").value.trim(),foot:$("#sFoot").value.trim()};setMeta("set",SET).then(function(){toast("اتحفظ")})};
