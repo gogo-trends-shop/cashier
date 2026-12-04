@@ -259,7 +259,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
   <section class="view on" id="sell">
     <div id="shop">
       <div class="bar">
-        <div class="qr"><input id="q" type="search" placeholder="ابحث باسم الصنف أو رقمه" autocomplete="off"><button id="catBtn" class="tb2">الأقسام</button><button id="lkBtn" class="tb2">استعلام</button><button class="tb2 hdb">معلّقة</button><button id="rtBtn" class="tb2">مرتجع</button></div>
+        <div class="qr"><input id="q" type="search" placeholder="ابحث باسم الصنف أو رقمه" autocomplete="off"><button id="catBtn" class="tb2">الأقسام</button><button id="lkBtn" class="tb2">استعلام</button><button id="ivBtn" class="tb2">الفواتير</button><button class="tb2 hdb">معلّقة</button><button id="rtBtn" class="tb2">مرتجع</button></div>
         <div class="chips" id="chips"></div><div id="catg"></div>
       </div>
       <div class="vs pad" id="grid"><div class="in"></div></div>
@@ -310,7 +310,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
       <div class="dt"><button id="ivPrev">‹</button><input type="date" id="ivDay"><button id="ivNext">›</button></div>
       <div class="acts" style="margin-bottom:8px"><button id="ivToday" class="gold">النهاردة</button><button id="ivBack">رجوع</button></div>
       <input id="ivQ" type="search" placeholder="رقم الفاتورة" autocomplete="off" style="margin-bottom:8px">
-      <div class="st"><small>عدد الفواتير</small><b id="ivCnt" style="font-size:18px">0</b> <small style="display:inline">الإجمالي</small> <b id="ivSum" style="font-size:18px">0</b></div>
+      <div class="st" id="ivStats"><small>عدد الفواتير</small><b id="ivCnt" style="font-size:18px">0</b> <small style="display:inline">الإجمالي</small> <b id="ivSum" style="font-size:18px">0</b></div>
       <div id="ivList"></div>
     </div>
   </section>
@@ -424,6 +424,7 @@ $("#mask").addEventListener("click",function(e){if(e.target.id==="mask")closeM()
 var invDay=null;
 function invRender(){
   var dEl=document.getElementById("ivDay"),d=(invDay||dayKey());
+  var stEl=document.getElementById("ivStats"); if(stEl)stEl.style.display=isOwner()?"":"none";
   invDay=d; if(dEl)dEl.value=d;
   getAll("sales").then(function(ss){
     ss=ss||[];
@@ -777,6 +778,7 @@ if(v==="inv"){invDay=invDay||dayKey();invRender()}if(v==="prd")plist();if(v==="m
 (function(){
  function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn}
  on("ivGo",function(){view("inv")}); on("ivGo2",function(){view("inv")});
+ on("ivBtn",function(){view("inv")});
  on("ivBack",function(){view("rep")});
  on("ivToday",function(){invDay=dayKey();invRender()});
  on("ivPrev",function(){invDay=shift(invDay||dayKey(),-1);invRender()});
