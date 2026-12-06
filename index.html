@@ -972,7 +972,7 @@ function purVoid(k){var x=LS.pur.filter(function(y){return y.key===k})[0];if(!x|
 modal("إلغاء فاتورة شراء",'<p style="line-height:1.7">'+esc(x.no)+' · '+esc(x.supName||"")+' · '+fmt(x.total)+' ج · مدفوع '+fmt(x.paid||0)+' ج</p><p style="line-height:1.7;font-size:13px;opacity:.75;margin:0 0 8px">الإلغاء بيرجّع الكمية من المخزون وبيعكس المدفوع من الدرج مرة واحدة، ومش بيمسح الفاتورة.</p><input id="pvR" placeholder="سبب الإلغاء (مطلوب)" style="width:100%"><button id="pvGo" class="pri" style="margin-top:12px;width:100%">ألغِ الفاتورة</button>');
 document.getElementById("pvGo").onclick=function(){var r=document.getElementById("pvR").value.trim();if(r.length<3){toast("اكتب سبب الإلغاء");return}
 var now=Date.now();x.void=1;x.voidReason=r;x.voidAt=now;x.voidBy=(SESS&&SESS.name)||"";x.u=now;var items=x.items||[];
-items.forEach(function(l){var p=byId[l.id];if(!p)return;if(p.st!=null)p.st=Math.round((p.st-(+l.q||0))*1000)/1000;whAdd(p,curWh(),-(+l.q||0));if(x.prevCost&&x.prevCost[l.id]!=null)p.cost=x.prevCost[l.id]});
+items.forEach(function(l){var p=byId[l.id];if(!p)return;if(p.st!=null)p.st=Math.round((p.st-(+l.q||0))*1000)/1000;whAdd(p,curWh(),-(+l.q||0));var later=LS.pur.filter(function(y){return y.key!==x.key&&!y.del&&!y.void&&(y.items||[]).some(function(z){return z.id===l.id})}).sort(function(a,b){return (b.ts||0)-(a.ts||0)})[0];if(later){var ll=(later.items||[]).filter(function(z){return z.id===l.id})[0];if(ll&&ll.cost!=null)p.cost=ll.cost}else if(x.prevCost&&x.prevCost[l.id]!=null)p.cost=x.prevCost[l.id]});
 lsSave("pur");logIt("إلغاء فاتورة شراء",x.no+" · "+fmt(x.total)+" ج · "+r);
 tx("products","readwrite",function(t){items.forEach(function(l){var p=byId[l.id];if(p)t.objectStore("products").put(p)})}).then(function(){rebuild();purRender();toast("اتلغت الفاتورة واتعكس أثرها")})}}
 function purTab(v){purT2=v;purRender()}
@@ -1922,7 +1922,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.138";
+var APP_VER="2026.12.07.139";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
