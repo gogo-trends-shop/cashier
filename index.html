@@ -1594,7 +1594,7 @@ $("#sSave").addEventListener("click",function(){localStorage.setItem("jp-setu",D
 function syncInit2(){location.reload()}
 
 function dl(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
-function backup(){Promise.all([getAll("products"),getAll("sales"),getAll("meta")]).then(function(r){var o={app:"jojo-pos",v:2,at:Date.now(),products:r[0],sales:r[1],meta:r[2],cust:LS.cust,cpay:LS.cpay,xc:LS.xc,held:held,drw:LS.drawer,exp:LS.exp,sup:LS.sup,pur:LS.pur,spay:LS.spay,log:LS.log,adj:LS.adj,wh:LS.wh,tr:LS.tr,emp:LS.emp,sal:LS.sal};dl("jojo-backup-"+dayKey()+".json",new Blob([JSON.stringify(o)],{type:"application/json"}));return logIt("نسخة احتياطية","");setMeta("lastBackup",Date.now())}).then(function(){toast("اتحفظت النسخة");checkBanner();more()})}
+function backup(){Promise.all([getAll("products"),getAll("sales"),getAll("meta")]).then(function(r){var o={app:"jojo-pos",v:2,at:Date.now(),products:r[0],sales:r[1],meta:r[2],cust:LS.cust,cpay:LS.cpay,xc:LS.xc,held:held,drw:LS.drawer,exp:LS.exp,sup:LS.sup,pur:LS.pur,spay:LS.spay,log:LS.log,adj:LS.adj,wh:LS.wh,tr:LS.tr,emp:LS.emp,sal:LS.sal};dl("jojo-backup-"+dayKey()+".json",new Blob([JSON.stringify(o)],{type:"application/json"}));logIt("نسخة احتياطية","");return setMeta("lastBackup",Date.now())}).then(function(){toast("اتحفظت النسخة");checkBanner();more()})}
 function restore(f){var rd=new FileReader();rd.onload=async function(){var o;try{o=JSON.parse(rd.result);if(o.app!=="jojo-pos")throw 0}catch(e){toast("الملف ده مش نسخة صحيحة");return}
 if(!confirm("تحذير: هيتمسح كل اللي على الجهاز ده (فواتير وعملاء ودفعات) ويتبدل بالنسخة دي ("+o.sales.length+" فاتورة). هننزّل نسخة من البيانات الحالية الأول كملف احتفاظ. تكمل؟"))return;
 try{var cur=await Promise.all([getAll("products"),getAll("sales"),getAll("meta")]);dl("jojo-BEFORE-RESTORE-"+dayKey()+"-"+Date.now()+".json",new Blob([JSON.stringify({app:"jojo-pos",v:2,at:Date.now(),products:cur[0],sales:cur[1],meta:cur[2],cust:LS.cust,cpay:LS.cpay,xc:LS.xc,held:held,drw:LS.drawer,exp:LS.exp,sup:LS.sup,pur:LS.pur,spay:LS.spay,log:LS.log,adj:LS.adj,wh:LS.wh,tr:LS.tr,emp:LS.emp,sal:LS.sal})],{type:"application/json"}));await new Promise(function(r){setTimeout(r,800)})}catch(e){if(!confirm("مقدرتش أحفظ نسخة الاحتفاظ. تكمل بدونها؟"))return}
@@ -1964,7 +1964,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.144";
+var APP_VER="2026.12.07.145";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
