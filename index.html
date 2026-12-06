@@ -201,6 +201,8 @@ input[type=checkbox]{width:22px;height:22px;min-width:22px;padding:0;margin:0;bo
 #box .lp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:6px 0}#box .lp>span{white-space:nowrap;flex:none;font-size:13px}#box .lp input[type=number],#box .lp input[type=search]{width:auto;min-width:64px;max-width:110px;padding:8px;font-size:14px;border-width:1.5px}#box .lp select{width:auto;max-width:220px;padding:8px;font-size:14px;border-width:1.5px}#box .lp label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;background:#fdf6f7;border:1px solid #ecd6d9;border-radius:10px;padding:7px 10px;white-space:nowrap}#box .lp label input[type=checkbox]{width:20px;height:20px;min-width:20px}
 
 /* ==== 2026.12.07.140: شاشة البيع على الموبايل — عناصر أقل ارتفاعًا وأكثر أصناف ظاهرة ==== */
+@media(max-width:420px){#who{display:none}}
+@media(max-width:345px){header .nm{display:none}}
 @media(max-width:560px){
   header{flex-wrap:nowrap;gap:6px;row-gap:0;padding:5px 8px;padding-top:calc(5px + env(safe-area-inset-top))}
   header img{width:30px;height:30px}
@@ -209,7 +211,9 @@ input[type=checkbox]{width:22px;height:22px;min-width:22px;padding:0;margin:0;bo
   #who{font-size:10.5px;font-weight:800;white-space:nowrap;flex:none}
   #bye{font-size:10.5px;padding:3px 7px;flex:none}
   #today{font-size:11.5px;padding:3px 7px;border-width:1.5px}
-  #syn{font-size:9.5px;padding:2px 5px;border-width:1.5px}
+  #syn{font-size:9.5px;padding:2px 5px;border-width:1.5px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+  header .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #today{white-space:nowrap;flex:none}
   header .sp{min-width:0;flex:1 1 0}
   .bar{padding:6px 8px 2px;gap:5px}
   .qr{gap:5px;flex-wrap:wrap}
@@ -302,7 +306,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
   <div id="syn" class="off">مزامنة: مطفية</div>
   <div id="today">اليوم: 0</div>
 </header>
-<div id="banner"><span>تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.</span><button id="bkNow">احفظ نسخة</button><button id="bkX" aria-label="إخفاء التنبيه للنهاردة" title="إخفاء للنهاردة">×</button></div>
+<div id="banner"><span>آخر نسخة أقدم من يوم</span><button id="bkNow">احفظ نسخة</button><button id="bkX" aria-label="إخفاء التنبيه للنهاردة" title="إخفاء للنهاردة">×</button></div>
 <main>
   <section class="view on" id="sell">
     <div id="shop">
@@ -1509,7 +1513,7 @@ else if(S.perr){t="تعذّر التزامن — "+S.perr;c="bad"}
 else if(!navigator.onLine){t="أوفلاين · محفوظ";c="off"}
 else if(busy||pend>0){t="بيتزامن";c="wait"}
 else{t="متزامن مع آخر تحديث "+(S.last?new Date(S.last).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):"—");c="ok"}
-e.textContent=t;e.className=c;var m=$("#syS");if(m)m.textContent=t+(S.last?" · آخر مرة "+fdt(S.last):"");var o=$("#syOn");if(o){o.style.display=on?"none":"";$("#syNow").style.display=on?"":"none";$("#syOff").style.display=on?"":"none"}}
+var _short=(c==="ok")?"متزامن":(c==="wait")?"بيتزامن":(!navigator.onLine)?"أوفلاين · محفوظ":(!on)?"مزامنة مطفية":(migrationPending())?"المفتاح مقفول":"تعذّر التزامن";e.textContent=_short;e.title=t;e.className=c;try{if(migrationPending()){e.setAttribute("role","button");e.style.cursor="pointer";e.onclick=function(){try{keyPrompt(function(){})}catch(x){}}}else{e.onclick=null;e.removeAttribute("role");e.style.cursor=""}}catch(x){}var m=$("#syS");if(m)m.textContent=t+(S.last?" · آخر مرة "+fdt(S.last):"");var o=$("#syOn");if(o){o.style.display=on?"none":"";$("#syNow").style.display=on?"":"none";$("#syOff").style.display=on?"":"none"}}
 var _put=IDBObjectStore.prototype.put,_del=IDBObjectStore.prototype.delete;
 IDBObjectStore.prototype.put=function(v){try{if(!ns&&v&&typeof v==="object"){if(this.name==="products"){v.u=Date.now();dirty()}else if(this.name==="sales"){v.u=Date.now();if(S.on&&S.dev&&!v.no)v.no=S.dev+"-"+v.id;dirty()}}}catch(e){}return _put.apply(this,arguments)};
 IDBObjectStore.prototype.delete=function(k){try{if(!ns&&S.on&&this.name==="products"){var t=tombs();t[k]=Date.now();localStorage.setItem("jp-tomb",JSON.stringify(t));dirty()}}catch(e){}return _del.apply(this,arguments)};
@@ -1600,7 +1604,7 @@ if(!confirm("تحذير: هيتمسح كل اللي على الجهاز ده (ف
 try{var cur=await Promise.all([getAll("products"),getAll("sales"),getAll("meta")]);dl("jojo-BEFORE-RESTORE-"+dayKey()+"-"+Date.now()+".json",new Blob([JSON.stringify({app:"jojo-pos",v:2,at:Date.now(),products:cur[0],sales:cur[1],meta:cur[2],cust:LS.cust,cpay:LS.cpay,xc:LS.xc,held:held,drw:LS.drawer,exp:LS.exp,sup:LS.sup,pur:LS.pur,spay:LS.spay,log:LS.log,adj:LS.adj,wh:LS.wh,tr:LS.tr,emp:LS.emp,sal:LS.sal})],{type:"application/json"}));await new Promise(function(r){setTimeout(r,800)})}catch(e){if(!confirm("مقدرتش أحفظ نسخة الاحتفاظ. تكمل بدونها؟"))return}
 tx(["products","sales","meta"],"readwrite",function(t){["products","sales","meta"].forEach(function(s){t.objectStore(s).clear()});o.products.forEach(function(x){t.objectStore("products").put(x)});o.sales.forEach(function(x){t.objectStore("sales").put(x)});o.meta.forEach(function(x){t.objectStore("meta").put(x)})}).then(function(){if(o.v>=2){LS.cust=o.cust||[];LS.cpay=o.cpay||[];lsSave("cust",1);lsSave("cpay",1);LS.xc=o.xc||[];lsSave("xc",1);localStorage.setItem("jp-held",JSON.stringify(o.held||[]));if(o.drw){LS.drawer=o.drw;lsSave("drawer",1)}if(o.exp){LS.exp=o.exp;lsSave("exp",1)}if(o.sup){LS.sup=o.sup;lsSave("sup",1)}if(o.pur){LS.pur=o.pur;lsSave("pur",1)}if(o.spay){LS.spay=o.spay;lsSave("spay",1)}if(o.log){LS.log=o.log;lsSave("log",1)}if(o.adj){LS.adj=o.adj;lsSave("adj",1)}if(o.wh){LS.wh=o.wh;lsSave("wh",1)}if(o.tr){LS.tr=o.tr;lsSave("tr",1)}if(o.emp){LS.emp=o.emp;lsSave("emp",1)}if(o.sal){LS.sal=o.sal;lsSave("sal",1)}}location.reload()})};rd.readAsText(f)}
 function csv(){getAll("sales").then(function(a){a.sort(function(x,y){return x.ts-y.ts});var L=["رقم الفاتورة,التاريخ,الوقت,عدد القطع,الإجمالي,الحالة,طريقة الدفع,الأصناف,الربح,تكلفة ناقصة"];a.forEach(function(s){var d=new Date(s.ts),n=0;s.items.forEach(function(l){n+=Math.abs(l.q)});L.push([sn(s),s.day,pad(d.getHours())+":"+pad(d.getMinutes()),n,s.total,s.ret?(s.mode==="exchange"?"استبدال":"مرتجع"):s.void?"مرتجع":"تم",s.ret&&s.mode==="exchange"?"رصيد":(PMN[s.pm||"cash"]||""),'"'+s.items.map(function(l){return l.name+" x"+l.q}).join(" | ").replace(/"/g,'""')+'"',s.void?0:profitOf([s]).tot.toFixed(2),profitOf([s]).unk?"نعم":""].join(","))});dl("jojo-sales-"+dayKey()+".csv",new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv"}))})}
-function checkBanner(){getMeta("lastBackup",0).then(function(t){getAll("sales").then(function(sa){var n=(sa||[]).length,old=isOwner()&&n>0&&Date.now()-(t||0)>864e5;var sp=document.querySelector("#banner span");if(sp)sp.textContent=t?"تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.":"لسه ماعملتش نسخة احتياطية (ملف). احفظ نسخة دلوقتي.";$("#banner").classList.toggle("on",old&&!_bkxDis())})})}
+function checkBanner(){getMeta("lastBackup",0).then(function(t){getAll("sales").then(function(sa){var n=(sa||[]).length,old=isOwner()&&n>0&&Date.now()-(t||0)>864e5;var sp=document.querySelector("#banner span");if(sp)sp.textContent=t?"آخر نسخة أقدم من يوم":"لسه ماعملتش نسخة احتياطية";$("#banner").classList.toggle("on",old&&!_bkxDis())})})}
 function _bkxDis(){try{return localStorage.getItem("jp-bkx")===dayKey(new Date())}catch(e){return false}}
 setTimeout(checkBanner,4000);setInterval(checkBanner,60000);setInterval(function(){try{snapAuto()}catch(e){}},600000);
 function more(){var act=P.filter(function(p){return !p.off}).length,hid=P.length-act,noP=P.filter(function(p){return !p.off&&!(p.price>0)}).length;$("#mP").textContent=act;var mx=$("#mPX");if(mx)mx.textContent=(hid?" · "+hid+" مخفي":"")+(noP?" · "+noP+" من غير سعر":"");req(db.transaction("sales").objectStore("sales").count()).then(function(n){$("#mS").textContent=n});stat();getMeta("lastBackup",0).then(function(t){$("#mLast").textContent=t?fdt(t):"لسه محصلش"});
@@ -1964,7 +1968,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.151";
+var APP_VER="2026.12.07.153";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
