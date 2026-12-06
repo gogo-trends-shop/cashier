@@ -16,7 +16,7 @@ self.addEventListener("install",function(e){
 });
 self.addEventListener("activate",function(e){
   e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k.indexOf("gogo-")===0&&k!==C}).map(function(k){return caches.delete(k)}));
+    return Promise.all(ks.filter(function(k){return (k.indexOf("gogo-")===0||k==="jojo-pos-v28")&&k!==C}).map(function(k){return caches.delete(k)}));
   }).catch(function(){}).then(function(){try{return self.clients.claim()}catch(x){}}).catch(function(){}));
 });
 self.addEventListener("fetch",function(e){
