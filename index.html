@@ -315,7 +315,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
         <div class="qr"><input id="q" type="search" placeholder="ابحث باسم الصنف أو رقمه" autocomplete="off"><div class="qbtns"><button id="catBtn" class="tb2">الأقسام</button><button id="lkBtn" class="tb2">استعلام</button><button id="ivBtn" class="tb2">الفواتير</button><button class="tb2 hdb">معلّقة</button><button id="rtBtn" class="tb2">مرتجع</button></div></div>
         <div class="chips" id="chips"></div><div id="catg"></div>
       </div>
-      <div class="vs pad" id="grid"><div class="in"></div></div>
+      <div class="vs pad" id="grid"><div class="in"></div><div id="gEmpty" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mut,#7a6a63);font-weight:700;pointer-events:none"></div></div>
       <button id="fab" class="z"><span id="fabN">السلة</span><span id="fabT">0 ج</span></button>
     </div>
     <aside id="cart">
@@ -594,7 +594,7 @@ function qtyIn(id){for(var i=0;i<cart.length;i++)if(cart[i].id==id)return cart[i
 function drawCard(p,pos){var q=qtyIn(p.id),im=img(p);return '<div class="card'+(q?" in":"")+'" data-id="'+p.id+'" style="'+pos+'"><div class="ph" style="'+(im?"background-image:url("+im+")":"")+'"><span class="no">#'+p.id+'</span><span class="qb">'+q+'</span><span class="pp">'+fmt(p.price)+' ج</span></div><div class="tx"><b>'+esc(p.name||"(بدون اسم)")+'</b></div></div>'}
 function drawRow(p,pos){var im=img(p);return '<div class="row" data-id="'+p.id+'" style="'+pos+'"><div class="th" style="'+(im?"background-image:url("+im+")":"")+'"></div><div class="m"><b>'+esc(p.name||"(بدون اسم)")+' <small>#'+p.id+'</small></b><small>'+esc(p.cat||"")+' · باركود '+esc(bcOf(p))+'</small></div><div class="pr">'+fmt(p.price)+' ج</div></div>'}
 function match(p,t){if(!t)return true;t=t.trim().toLowerCase();return (p.name+" "+p.id+" "+(p.cat||"")+" "+bcOf(p)+" "+(p.codes||[]).join(" ")).toLowerCase().indexOf(t)>=0}
-function filt(){var a=P.filter(function(p){return !p.off&&(cat==="الكل"||p.cat===cat)&&match(p,term)});gridV.set(a)}
+function filt(){var a=P.filter(function(p){return !p.off&&(cat==="الكل"||p.cat===cat)&&match(p,term)});gridV.set(a);var ge=document.getElementById("gEmpty");if(ge){if(!a.length){ge.style.display="flex";ge.textContent=(term&&term.trim())?"مفيش صنف بالاسم أو الكود ده":"مفيش أصناف في القسم ده. اضغط + لإضافة صنف"}else{ge.style.display="none"}}}
 /* ---------- cart ---------- */
 
 /* ---- unfinished work: the cart and the product form survive a power cut ---- */
@@ -1969,7 +1969,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.155";
+var APP_VER="2026.12.07.156";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
