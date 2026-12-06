@@ -1506,8 +1506,8 @@ if(!on){t="مزامنة: مطفية";c="off"}
 else if(k==="login"||S.needLogin||!S.rt){t="تعذّر التزامن — اكتب كلمة سر المحل";c="bad"}
 else if(migrationPending()){t="افتح المفتاح لتأمين البيانات";c="bad"}
 else if(S.perr){t="تعذّر التزامن — "+S.perr;c="bad"}
-else if(busy||pend>0){t="بيتزامن";c="wait"}
 else if(!navigator.onLine){t="أوفلاين · محفوظ";c="off"}
+else if(busy||pend>0){t="بيتزامن";c="wait"}
 else{t="متزامن مع آخر تحديث "+(S.last?new Date(S.last).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):"—");c="ok"}
 e.textContent=t;e.className=c;var m=$("#syS");if(m)m.textContent=t+(S.last?" · آخر مرة "+fdt(S.last):"");var o=$("#syOn");if(o){o.style.display=on?"none":"";$("#syNow").style.display=on?"":"none";$("#syOff").style.display=on?"":"none"}}
 var _put=IDBObjectStore.prototype.put,_del=IDBObjectStore.prototype.delete;
@@ -1964,7 +1964,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.145";
+var APP_VER="2026.12.07.146";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
