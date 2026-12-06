@@ -48,10 +48,11 @@ header .nm{min-width:0;max-width:100%;overflow-wrap:anywhere}
 header .sp{flex:1}
 #syn{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;border:2px solid rgba(255,255,255,.3);white-space:nowrap;cursor:pointer;background:transparent;color:var(--sand)}#syn.wait{border-style:dashed}#syn.bad{border-style:dotted;color:var(--gold)}
 #today{background:var(--gold);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px;border:2px solid var(--cream);white-space:nowrap}
-#banner{display:none;background:#c4202f;color:#fff;font-weight:800;padding:8px 12px;font-size:14px;border-bottom:3px solid var(--ink)}
-#banner.on{display:flex;gap:8px;align-items:center}
-#banner span{flex:1}
-#banner button{padding:4px 10px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+#banner{display:none;background:#c4202f;color:#fff;font-weight:800;padding:3px 10px;font-size:12.5px;border-bottom:2px solid var(--ink)}
+#banner.on{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+#banner span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#banner button{padding:2px 8px;font-size:12px;box-shadow:1px 1px 0 var(--ink);flex:none}
+#banner #bkX{padding:2px 7px;font-size:14px;line-height:1;background:#fff;color:#c4202f;font-weight:900}
 main{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
 .view.on{display:flex}
@@ -183,7 +184,8 @@ h4{margin:6px 0 0;font-size:16px}
   #rcpt{position:absolute;top:0;right:0;width:72mm;border:0;padding:2mm}
 }
 .qr .tb2{padding:8px 7px;font-size:13px}.qr{display:flex;gap:5px;flex-wrap:wrap}.qr input{flex:1 1 160px;min-width:120px}
-@media(max-width:560px){.qr input{flex:1 1 100%;order:-1;min-width:0;font-size:15px}.chips{flex-wrap:wrap;overflow:visible;gap:6px}.chip{padding:5px 10px;font-size:12.5px}}.tb2{flex:none;padding:8px 10px;font-size:14px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.qbtns{display:contents}
+@media(max-width:560px){.qr{gap:6px}.qr input{flex:1 1 100%;order:-1;min-width:0;font-size:15px}.qbtns{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px;width:100%}.qbtns::-webkit-scrollbar{display:none}.qbtns .tb2{flex:none}.chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px}.chip{padding:5px 10px;font-size:12.5px}}.tb2{flex:none;padding:8px 10px;font-size:14px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
 #catg{display:none;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:116px;overflow-y:auto;padding:2px 2px 8px}
 .ct{padding:7px 6px;font-size:14px;font-weight:900;line-height:1.15;text-align:center;border-width:2px;box-shadow:2px 2px 0 var(--ink);background:#fff;min-height:46px}.ct small{display:block;font-weight:700;color:var(--rose2);font-size:11px}.ct.on{background:var(--rose);color:#fff}.ct.on small{color:#fff}
 .cgm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.cgm .ct{min-height:58px;font-size:15px}
@@ -197,6 +199,44 @@ h4{margin:6px 0 0;font-size:16px}
 @media(min-width:821px){.chips{display:none}#catg{display:grid}#catBtn{display:none}}
 input[type=checkbox]{width:22px;height:22px;min-width:22px;padding:0;margin:0;border:2px solid #7d3b46;border-radius:6px;accent-color:#7d3b46;flex:none;box-sizing:border-box;vertical-align:middle}
 #box .lp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:6px 0}#box .lp>span{white-space:nowrap;flex:none;font-size:13px}#box .lp input[type=number],#box .lp input[type=search]{width:auto;min-width:64px;max-width:110px;padding:8px;font-size:14px;border-width:1.5px}#box .lp select{width:auto;max-width:220px;padding:8px;font-size:14px;border-width:1.5px}#box .lp label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;background:#fdf6f7;border:1px solid #ecd6d9;border-radius:10px;padding:7px 10px;white-space:nowrap}#box .lp label input[type=checkbox]{width:20px;height:20px;min-width:20px}
+
+/* ==== 2026.12.07.140: شاشة البيع على الموبايل — عناصر أقل ارتفاعًا وأكثر أصناف ظاهرة ==== */
+@media(max-width:560px){
+  header{flex-wrap:nowrap;gap:6px;row-gap:0;padding:5px 8px;padding-top:calc(5px + env(safe-area-inset-top))}
+  header img{width:30px;height:30px}
+  header .nm{font-size:14px;letter-spacing:0;line-height:1.05;white-space:nowrap;flex:none}
+  header .nm small{display:none}
+  #who{font-size:10.5px;font-weight:800;white-space:nowrap;flex:none}
+  #bye{font-size:10.5px;padding:3px 7px;flex:none}
+  #today{font-size:11.5px;padding:3px 7px;border-width:1.5px}
+  #syn{font-size:9.5px;padding:2px 5px;border-width:1.5px}
+  header .sp{min-width:0;flex:1 1 0}
+  .bar{padding:6px 8px 2px;gap:5px}
+  .qr{gap:5px;flex-wrap:wrap}
+  .qr input{flex:1 1 100%;min-width:0;font-size:14px;padding:5px 8px;height:38px}
+  .qbtns{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:1px;width:100%}
+  .qbtns::-webkit-scrollbar{display:none}
+  .qbtns .tb2{flex:none;padding:4px 9px;font-size:12.5px}
+  .chips{gap:5px;padding:0 2px 3px}
+  .chip{padding:3px 9px;font-size:12px}
+  .ln{padding:6px 8px;gap:6px;flex-wrap:nowrap}
+  .ln .th{width:38px;height:38px;border-radius:8px}
+  .ln .m b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ln .m small{font-size:11px}
+  .qty{gap:3px}
+  .qty button{width:28px;height:28px;font-size:17px;box-shadow:1px 1px 0 var(--ink)}
+  .qty b{min-width:18px;font-size:13px}
+  .ln .usel{max-width:58px!important;font-size:10px!important;margin:0 2px!important;padding:2px!important}
+  .ln .t{min-width:42px;font-size:13px}
+  #fab{padding:8px 14px;font-size:17px;bottom:8px;left:8px;right:8px;box-shadow:3px 3px 0 var(--ink)}
+  #fabT{font-size:16px;padding:1px 10px}
+  #banner{padding:2px 8px;font-size:11.5px}
+  #banner button{padding:1px 6px;font-size:11px}
+  #banner #bkX{font-size:12px;padding:1px 5px}
+  nav button svg{width:20px;height:20px}
+  nav{padding:5px 0 6px}
+  nav button{padding:2px 0;font-size:11px}
+}
 </style>
 <style>
 .rpbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -261,12 +301,12 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
   <div id="syn" class="off">مزامنة: مطفية</div>
   <div id="today">اليوم: 0</div>
 </header>
-<div id="banner"><span>تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.</span><button id="bkNow">احفظ نسخة</button></div>
+<div id="banner"><span>تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.</span><button id="bkNow">احفظ نسخة</button><button id="bkX" aria-label="إخفاء التنبيه للنهاردة" title="إخفاء للنهاردة">×</button></div>
 <main>
   <section class="view on" id="sell">
     <div id="shop">
       <div class="bar">
-        <div class="qr"><input id="q" type="search" placeholder="ابحث باسم الصنف أو رقمه" autocomplete="off"><button id="catBtn" class="tb2">الأقسام</button><button id="lkBtn" class="tb2">استعلام</button><button id="ivBtn" class="tb2">الفواتير</button><button class="tb2 hdb">معلّقة</button><button id="rtBtn" class="tb2">مرتجع</button></div>
+        <div class="qr"><input id="q" type="search" placeholder="ابحث باسم الصنف أو رقمه" autocomplete="off"><div class="qbtns"><button id="catBtn" class="tb2">الأقسام</button><button id="lkBtn" class="tb2">استعلام</button><button id="ivBtn" class="tb2">الفواتير</button><button class="tb2 hdb">معلّقة</button><button id="rtBtn" class="tb2">مرتجع</button></div></div>
         <div class="chips" id="chips"></div><div id="catg"></div>
       </div>
       <div class="vs pad" id="grid"><div class="in"></div></div>
@@ -1559,7 +1599,8 @@ if(!confirm("تحذير: هيتمسح كل اللي على الجهاز ده (ف
 try{var cur=await Promise.all([getAll("products"),getAll("sales"),getAll("meta")]);dl("jojo-BEFORE-RESTORE-"+dayKey()+"-"+Date.now()+".json",new Blob([JSON.stringify({app:"jojo-pos",v:2,at:Date.now(),products:cur[0],sales:cur[1],meta:cur[2],cust:LS.cust,cpay:LS.cpay,xc:LS.xc,held:held,drw:LS.drawer,exp:LS.exp,sup:LS.sup,pur:LS.pur,spay:LS.spay,log:LS.log,adj:LS.adj,wh:LS.wh,tr:LS.tr,emp:LS.emp,sal:LS.sal})],{type:"application/json"}));await new Promise(function(r){setTimeout(r,800)})}catch(e){if(!confirm("مقدرتش أحفظ نسخة الاحتفاظ. تكمل بدونها؟"))return}
 tx(["products","sales","meta"],"readwrite",function(t){["products","sales","meta"].forEach(function(s){t.objectStore(s).clear()});o.products.forEach(function(x){t.objectStore("products").put(x)});o.sales.forEach(function(x){t.objectStore("sales").put(x)});o.meta.forEach(function(x){t.objectStore("meta").put(x)})}).then(function(){if(o.v>=2){LS.cust=o.cust||[];LS.cpay=o.cpay||[];lsSave("cust",1);lsSave("cpay",1);LS.xc=o.xc||[];lsSave("xc",1);localStorage.setItem("jp-held",JSON.stringify(o.held||[]));if(o.drw){LS.drawer=o.drw;lsSave("drawer",1)}if(o.exp){LS.exp=o.exp;lsSave("exp",1)}if(o.sup){LS.sup=o.sup;lsSave("sup",1)}if(o.pur){LS.pur=o.pur;lsSave("pur",1)}if(o.spay){LS.spay=o.spay;lsSave("spay",1)}if(o.log){LS.log=o.log;lsSave("log",1)}if(o.adj){LS.adj=o.adj;lsSave("adj",1)}if(o.wh){LS.wh=o.wh;lsSave("wh",1)}if(o.tr){LS.tr=o.tr;lsSave("tr",1)}if(o.emp){LS.emp=o.emp;lsSave("emp",1)}if(o.sal){LS.sal=o.sal;lsSave("sal",1)}}location.reload()})};rd.readAsText(f)}
 function csv(){getAll("sales").then(function(a){a.sort(function(x,y){return x.ts-y.ts});var L=["رقم الفاتورة,التاريخ,الوقت,عدد القطع,الإجمالي,الحالة,طريقة الدفع,الأصناف,الربح,تكلفة ناقصة"];a.forEach(function(s){var d=new Date(s.ts),n=0;s.items.forEach(function(l){n+=Math.abs(l.q)});L.push([sn(s),s.day,pad(d.getHours())+":"+pad(d.getMinutes()),n,s.total,s.ret?(s.mode==="exchange"?"استبدال":"مرتجع"):s.void?"مرتجع":"تم",s.ret&&s.mode==="exchange"?"رصيد":(PMN[s.pm||"cash"]||""),'"'+s.items.map(function(l){return l.name+" x"+l.q}).join(" | ").replace(/"/g,'""')+'"',s.void?0:profitOf([s]).tot.toFixed(2),profitOf([s]).unk?"نعم":""].join(","))});dl("jojo-sales-"+dayKey()+".csv",new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv"}))})}
-function checkBanner(){getMeta("lastBackup",0).then(function(t){getAll("sales").then(function(sa){var n=(sa||[]).length,old=isOwner()&&n>0&&Date.now()-(t||0)>864e5;var sp=document.querySelector("#banner span");if(sp)sp.textContent=t?"تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.":"لسه ماعملتش نسخة احتياطية (ملف). احفظ نسخة دلوقتي.";$("#banner").classList.toggle("on",old)})})}
+function checkBanner(){getMeta("lastBackup",0).then(function(t){getAll("sales").then(function(sa){var n=(sa||[]).length,old=isOwner()&&n>0&&Date.now()-(t||0)>864e5;var sp=document.querySelector("#banner span");if(sp)sp.textContent=t?"تنبيه: آخر نسخة احتياطية (ملف) أقدم من يوم. احفظ نسخة دلوقتي.":"لسه ماعملتش نسخة احتياطية (ملف). احفظ نسخة دلوقتي.";$("#banner").classList.toggle("on",old&&!_bkxDis())})})}
+function _bkxDis(){try{return localStorage.getItem("jp-bkx")===dayKey(new Date())}catch(e){return false}}
 setTimeout(checkBanner,4000);setInterval(checkBanner,60000);setInterval(function(){try{snapAuto()}catch(e){}},600000);
 function more(){var act=P.filter(function(p){return !p.off}).length,hid=P.length-act,noP=P.filter(function(p){return !p.off&&!(p.price>0)}).length;$("#mP").textContent=act;var mx=$("#mPX");if(mx)mx.textContent=(hid?" · "+hid+" مخفي":"")+(noP?" · "+noP+" من غير سعر":"");req(db.transaction("sales").objectStore("sales").count()).then(function(n){$("#mS").textContent=n});stat();getMeta("lastBackup",0).then(function(t){$("#mLast").textContent=t?fdt(t):"لسه محصلش"});
 $("#sName").value=SET.name;if($("#sCards"))$("#sCards").value=SET.cards||"big";if($("#sRsz"))$("#sRsz").value=SET.rsz||"n";$("#sAddr").value=SET.addr||"";$("#sMgr").value=SET.mgr||"";$("#sPhone").value=SET.phone;$("#sFoot").value=SET.foot;$("#sWallet").value=SET.wallet||"";if($("#sInsta"))$("#sInsta").value=SET.insta||"";if($("#sLow"))$("#sLow").value=(SET.low==null?"":SET.low);
@@ -1864,7 +1905,7 @@ $("#dIn").onchange=function(){if(this.value){repDay=this.value;report()}};
 $("#dPrev").onclick=function(){repDay=shift(repDay,-1);report()};$("#dNext").onclick=function(){repDay=shift(repDay,1);report()};
 $("#days").addEventListener("click",function(e){var d=e.target.closest("[data-d]");if(d){repDay=d.dataset.d;report();$("#repPg").scrollTop=0}});
 $("#upd").onclick=function(){var go=function(){location.reload()};if(!window.caches){go();return}caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).then(go,go)};
-$("#bkExp").onclick=backup;$("#bkNow").onclick=backup;$("#csvExp").onclick=csv;$("#xlsAll").onclick=xlsAll;
+$("#bkExp").onclick=backup;$("#bkNow").onclick=backup;$("#bkX").onclick=function(){try{localStorage.setItem("jp-bkx",dayKey(new Date()))}catch(e){}$("#banner").classList.remove("on")};$("#csvExp").onclick=csv;$("#xlsAll").onclick=xlsAll;
 /* ---------- one-file Excel export ---------- */
 function xlsEsc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function xlsTable(title,head,rows){var n=head.length;
@@ -1922,7 +1963,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.139";
+var APP_VER="2026.12.07.140";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
