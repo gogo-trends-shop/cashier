@@ -1252,10 +1252,10 @@ h+=ws.map(function(w){var n=0,q=0;(P||[]).forEach(function(p){var v=whQty(p,w.ke
 h+='</tbody></table></div>';
 h+='<div class="acts" style="margin-top:8px"><input id="whNew" placeholder="اسم مخزن جديد" style="flex:1"><button id="whAdd" class="pri">إضافة مخزن</button></div>';
 ar.innerHTML=h;return}
-if(whT==="mv"){var h2='<div class="lp" style="display:flex;gap:6px;flex-wrap:wrap"><select id="whF">'+ws.map(function(w){return '<option value="'+esc(w.key)+'"'+(w.key===(whFrom||c)?' selected':'')+'>من: '+esc(w.name)+'</option>'}).join("")+'</select><select id="whTo2">'+ws.map(function(w){return '<option value="'+esc(w.key)+'">إلى: '+esc(w.name)+'</option>'}).join("")+'</select></div>';
+if(whT==="mv"){var h2='<div class="lp" style="display:flex;gap:6px;flex-wrap:wrap"><select id="whF">'+ws.map(function(w){return '<option value="'+esc(w.key)+'"'+(w.key===(whFrom||c)?' selected':'')+'>من: '+esc(w.name)+'</option>'}).join("")+'</select><select id="whTo2">'+(function(){var _f=whFrom||c;var _to=whTo&&whTo!==_f?whTo:((ws.filter(function(w){return w.key!==_f})[0]||{}).key||_f);return ws.map(function(w){return '<option value="'+esc(w.key)+'"'+(w.key===_to?' selected':'')+'>إلى: '+esc(w.name)+'</option>'}).join("")})()+'</select></div>';
 h2+='<div class="lp" style="display:flex;gap:6px;margin-top:6px"><select id="whItem" style="flex:1"><option value="">اختار الصنف</option>'+(P||[]).filter(function(p){return !p.off}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name||"(بدون اسم)")+' · #'+p.id+'</option>'}).join("")+'</select><input id="whQ" type="number" placeholder="الكمية" style="width:90px"><button id="whAddLine" class="pri">إضافة</button></div>';
 h2+='<div id="whLT" style="margin-top:8px"></div><div class="acts" style="margin-top:8px"><button id="whSave" class="pri">حفظ التحويل</button></div>';
-ar.innerHTML=h2;whDrawLines();return}
+ar.innerHTML=h2;whDrawLines();var _wf=$("#whF"),_wt=$("#whTo2");if(_wf)_wf.onchange=function(){whFrom=this.value;if(whTo===this.value)whTo=null;whRender()};if(_wt)_wt.onchange=function(){whTo=this.value};return}
 var h3='<div class="rpw"><table id="trT"><thead><tr><th>التاريخ</th><th>رقم</th><th>من</th><th>إلى</th><th>أصناف</th><th>قطع</th><th></th></tr></thead><tbody>';
 var rows=(LS.tr||[]).slice().sort(function(a,b){return b.ts-a.ts});
 h3+=rows.map(function(t){return '<tr><td>'+rpD(t.ts)+'</td><td>'+esc(t.no)+'</td><td>'+esc(whName(t.from))+'</td><td>'+esc(whName(t.to))+'</td><td>'+(t.items||[]).length+'</td><td>'+fmt((t.items||[]).reduce(function(s,l){return s+l.q},0))+'</td><td><button class="trp" data-k="'+esc(t.key)+'">طباعة</button></td></tr>'}).join("");
@@ -1964,7 +1964,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.143";
+var APP_VER="2026.12.07.144";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
