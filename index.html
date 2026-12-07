@@ -840,14 +840,17 @@ function invRender(){
   var stEl=document.getElementById("ivStats"); if(stEl)stEl.style.display=isOwner()?"":"none";
   invDay=d; if(dEl)dEl.value=d;
   getAll("sales").then(function(ss){
-    var ssRaw=ss.slice();ss=countedRows(ss);
+    var ssRaw=ss.slice();ss=countedRows(ss);var _S1=ss.length;
     if(!isOwner())ss=ss.filter(function(s){return SESS&&((s.by&&s.by===SESS.uid)||(s.bn&&s.bn===SESS.name))});
+    var _S2=ss.length;
     var q=((document.getElementById("ivQ")||{}).value||"").trim();
     var rows=q?ss.filter(function(s){return String(sn(s)).indexOf(q)>=0}):ss.filter(function(s){return s.day===d});
+    var _S3=rows.length;
     var cs=document.getElementById("ivCat");
     if(cs&&cs.options.length<2&&typeof cats!=="undefined"&&cats.length){cs.innerHTML='<option value="">كل الأقسام</option>'+cats.filter(function(c){return c&&c!=="الكل"}).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join("")}
     var cSel=(cs||{}).value||"";
     if(cSel)rows=rows.filter(function(s){return (s.items||[]).some(function(l){return ((byId[l.id]||{}).cat||"")===cSel})});
+    var _S4=rows.length;try{window.__ivStages={day:d,q:q,cat:cSel,all:ssRaw.length,counted:_S1,afterOwner:_S2,dayRows:_S3,afterCat:_S4,online:navigator.onLine}}catch(_){}
     var asc=(document.getElementById("ivSort")||{dataset:{}}).dataset.asc==="1";
     rows.sort(asc?function(a,b){return a.ts-b.ts}:function(a,b){return b.ts-a.ts});
     var cnt=0,tot=0;
