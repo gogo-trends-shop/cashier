@@ -1991,7 +1991,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.164";
+var APP_VER="2026.12.07.165";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
@@ -2155,11 +2155,15 @@ function qpanel(){
   document.getElementById("qopen").onclick=function(){d.style.display="none";var b=document.getElementById("lkBtn");if(b)b.click()};
   document.getElementById("qout").onclick=out;
 }
-var t=setInterval(function(){
+var seenOn=false,obs=0;
+function watch(){
   var mk=document.getElementById("mask");
-  if(!mk)return;
-  if(!mk.classList.contains("on")){clearInterval(t);qpanel();}
-},600);
+  if(!mk){if(++obs<80)return setTimeout(watch,250);return}
+  try{new MutationObserver(function(){if(mk.classList.contains("on")){seenOn=true}else if(seenOn){setTimeout(function(){try{var lb=document.getElementById("lkBtn");if(lb&&!document.getElementById("mask").classList.contains("on"))lb.click()}catch(_){}},60)}}).observe(mk,{attributes:true,attributeFilter:["class"]})}catch(_){}
+  if(mk.classList.contains("on"))seenOn=true;
+  else{try{var lb=document.getElementById("lkBtn");if(lb)lb.click()}catch(_){}}
+}
+setTimeout(watch,600);
 })();
 </script>
 </body>
