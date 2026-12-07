@@ -1147,7 +1147,7 @@ function keyPrompt(then){
   modal("فتح البيانات المقيدة",
    '<p style="line-height:1.8;margin:0 0 10px">المرتبات والموظفين والسجل والشركاء متشفّرين. اكتب كلمة سر المالك لفتحهم على الجهاز ده.</p>'+
    '<input id="kpPw" type="password" inputmode="text" placeholder="كلمة سر المالك" style="width:100%">'+
-   '<button id="kpGo" class="pri" style="margin-top:12px;width:100%">'+(SET&&SET.ek?'فتح':'إنشاء المفتاح')+'</button>'+
+   '<div id="kpErr" style="color:#b3261e;font-size:13px;margin-top:8px;min-height:16px"></div>'+'<button id="kpGo" class="pri" style="margin-top:12px;width:100%">'+(SET&&SET.ek?'فتح':'إنشاء المفتاح')+'</button>'+
    '<p style="font-size:12.5px;line-height:1.7;opacity:.7;margin:10px 0 0">المفتاح بيفضل في الذاكرة بس، ومش بيتخزن على الجهاز.</p>');
   var b=document.getElementById("kpGo");if(!b)return;
   b.onclick=async function(){
@@ -1163,14 +1163,12 @@ function keyPrompt(then){
         else if(_ev.hasEnc){b.disabled=false;toast("البيانات المقيدة على السيرفر متشفّرة ومفتاحها مش موجود على الجهاز. مش هينفع نعمل مفتاح جديد — كلم المطور");return}
       }
       if(!SET.ek){SET.ek=await newDK(pw);await setMeta("set",SET);localStorage.setItem("jp-setu",Date.now())}
-      else{var _fp=await openKey(pw,SET.ek);if(_fp&&!SET.ek.fp)SET.ek.fp=_fp}
-      var _mg=null;
-      try{_mg=await migClean()}catch(e){
-        if(String(e)==="login"){closeM();toast("افتح المزامنة الأول بكلمة سر المحل، وبعدها التأمين هيكمل لوحده");var _sy=document.getElementById("syOn");if(_sy)_sy.click();return}
-        throw e;
-      }
-      closeM();S.cur="";sSave();await sync();
-      if(typeof then==="function")then();if(_mg)setTimeout(function(){migReport(_mg)},600);
+      else{var _fp=null;try{_fp=await openKey(pw,SET.ek)}catch(_oe){_fp=null}
+        if(!_fp){var _er=document.getElementById("kpErr");if(_er)_er.textContent="كلمة السر مش مطابقة للمفتاح — جرّب تاني";b.disabled=false;return}
+        if(!SET.ek.fp)SET.ek.fp=_fp}
+      closeM();S.cur="";sSave();
+      try{if(typeof then==="function")then()}catch(_t){}
+      (async function(){var _mg=null;try{_mg=await migClean()}catch(e){try{logIt("تأمين","فشل: "+String((e&&e.message)||e))}catch(_){};toast("المفتاح اتفتح — والتأمين هيكمل لوحده لما المزامنة تشتغل");return}try{await sync()}catch(_){}if(_mg)setTimeout(function(){migReport(_mg)},600)})();
     }catch(e){
       b.disabled=false;
       if(String(e)==="wrongkey"){toast("الجهاز ده شغّال بمفتاح مختلف عن مفتاح المحل — مش هفتح ومش هحفظ أي حاجة. كلم المطور")}
@@ -2099,7 +2097,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.258";
+var APP_VER="2026.12.07.259";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
