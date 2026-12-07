@@ -2053,10 +2053,7 @@ try{
     ks.forEach(function(k){var base=k.slice(2);try{if(localStorage.getItem(base)==null)localStorage.setItem(base,localStorage.getItem(k))}catch(e){}});
   }catch(e){}
   if(localStorage.getItem("jp-staffmig")){res();return}
-  var _hasS=false;try{_hasS=!!(indexedDB.databases&&indexedDB.databases());}catch(e){_hasS=false}
-  if(indexedDB.databases){indexedDB.databases().then(function(dl){var f=(dl||[]).some(function(x){return x.name==="jojo-pos-s"});if(!f){try{localStorage.setItem("jp-staffmig","1")}catch(e){};res();return}runS()});return}
-  runS();
-  function runS(){var req=indexedDB.open("jojo-pos-s");
+  var req=indexedDB.open("jojo-pos-s");
   req.onerror=function(){try{localStorage.setItem("jp-staffmig","1")}catch(e){};res()};
   req.onsuccess=function(ev){var old=ev.target.result;var names=[];try{names=[].slice.call(old.objectStoreNames)}catch(e){}
     var use=names.filter(function(n){return db.objectStoreNames.contains(n)});
@@ -2071,7 +2068,6 @@ try{
     })();
   };
 }catch(e){res()}
-}
 })}
 open().then(function(d){db=d;return legacyStaffMig().then(function(){return getAll("products")})}).then(function(a){
 if(a.length)return a;var seed=DEF.map(function(r){return{id:r[0],name:r[1],price:r[2],cat:r[3],img:String(r[0])}}).concat(NEWP.map(function(x){return Object.assign({},x)}));
