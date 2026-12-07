@@ -2120,7 +2120,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.269";
+var APP_VER="2026.12.07.274";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
@@ -2175,7 +2175,9 @@ var __pendV="",__updBusy=false,__lastTouch=Date.now();
 function _updPend(){try{return __pendV||localStorage.getItem("jp-pendv")||""}catch(e){return __pendV||""}}
 var __updD={at:0,fetchAt:0,feed:"",pend:"",safe:null,why:"",err:"",applied:""};
 function updTm(t){try{if(!t)return "-";var x=new Date(t);function z(n){return (n<10?"0":"")+n}return z(x.getHours())+":"+z(x.getMinutes())+":"+z(x.getSeconds())}catch(e){return "-"}}
-function updDbg(){try{var e=document.getElementById("updDbg");if(!e){e=document.createElement("div");e.id="updDbg";e.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99997;background:#101010;color:#7CFF9B;font:11px/1.6 monospace;padding:6px 8px;direction:ltr;text-align:left;white-space:pre-wrap;max-height:42%;overflow:auto";document.body.appendChild(e)}var d=__updD;e.textContent="UPD "+APP_VER+"\nfeed:"+(d.feed||"?")+"  at:"+updTm(d.fetchAt)+"\npend:"+(d.pend||"-")+"  safe:"+(d.safe===null?"?":d.safe)+"\nwhy:"+(d.why||"-")+"\nerr:"+(d.err||"-")+"\napply:"+(d.applied||"-")+"\nlast:"+updTm(d.at)}catch(e){}}
+function updDbg(){try{var on=false;try{on=(localStorage.getItem("jp-dbg")==="1")||(location.search.indexOf("dbg=1")>=0)}catch(e){}
+var old=document.getElementById("updDbg");if(!on){if(old&&old.parentNode)old.parentNode.removeChild(old);return}
+var e=old;if(!e){e=document.createElement("div");e.id="updDbg";e.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99997;pointer-events:none;background:rgba(16,16,16,.92);color:#7CFF9B;font:10px/1.35 monospace;padding:2px 6px;direction:ltr;text-align:left;white-space:pre-wrap;max-height:22%;overflow:hidden";document.body.appendChild(e)}var d=__updD;e.textContent="UPD "+APP_VER+"\nfeed:"+(d.feed||"?")+"  at:"+updTm(d.fetchAt)+"\npend:"+(d.pend||"-")+"  safe:"+(d.safe===null?"?":d.safe)+"\nwhy:"+(d.why||"-")+"\nerr:"+(d.err||"-")+"\napply:"+(d.applied||"-")+"\nlast:"+updTm(d.at)}catch(e){}}
 function updSafe(){
   try{
     if(document.body.classList.contains("rpp")){__updD.safe=false;__updD.why="receipt open (rpp)";return false}
