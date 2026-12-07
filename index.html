@@ -1991,7 +1991,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.165";
+var APP_VER="2026.12.07.166";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
@@ -2142,7 +2142,7 @@ if(ub)ub.onclick=function(){
 var sess=null;try{sess=JSON.parse(localStorage.getItem("jpa-sess")||"null")}catch(e){}
 if(!sess||!sess.q)return;
 var st=document.createElement("style");
-st.textContent="body #grid,body .bar,body #prd,body #more,body #rep,body #ivGo2,body #rtBtn,body #dbtBtn,body #today,body #cart,body #fab,body #sale,body #main{display:none!important}";
+st.textContent="body #grid,body .bar,body #prd,body #more,body #rep,body #ivGo2,body #rtBtn,body #dbtBtn,body #today,body #cart,body #fab,body #sale,body #main{display:none!important}body #mask{position:fixed!important;inset:0!important;background:rgba(42,15,23,.7)!important;display:none!important;align-items:center!important;justify-content:center!important;padding:12px!important;z-index:20!important}body #mask.on{display:flex!important}";
 document.head.appendChild(st);
 function out(){try{localStorage.removeItem("jpa-sess")}catch(e){}location.reload()}
 function qpanel(){
@@ -2159,7 +2159,7 @@ var seenOn=false,obs=0;
 function watch(){
   var mk=document.getElementById("mask");
   if(!mk){if(++obs<80)return setTimeout(watch,250);return}
-  try{new MutationObserver(function(){if(mk.classList.contains("on")){seenOn=true}else if(seenOn){setTimeout(function(){try{var lb=document.getElementById("lkBtn");if(lb&&!document.getElementById("mask").classList.contains("on"))lb.click()}catch(_){}},60)}}).observe(mk,{attributes:true,attributeFilter:["class"]})}catch(_){}
+  try{new MutationObserver(function(){if(mk.classList.contains("on")){seenOn=true}else if(seenOn){setTimeout(qpanel,80)}}).observe(mk,{attributes:true,attributeFilter:["class"]})}catch(_){}
   if(mk.classList.contains("on"))seenOn=true;
   else{try{var lb=document.getElementById("lkBtn");if(lb)lb.click()}catch(_){}}
 }
