@@ -291,7 +291,7 @@ async function credGet(){try{var o=JSON.parse(localStorage.getItem("jp-cred")||"
 
 </script>
 <script>
-(function(){var SBU="https://vxvhhaswbbfvrudpvykn.supabase.co",SKK="sb_publishable_iAtb7IbhMNrhZiZMhYNXMg_fB6VOTEW",L=localStorage,sess=null;try{sess=JSON.parse(L.getItem("jpa-sess"))}catch(e){}
+(function(){var SBU="https://vxvhhaswbbfvrudpvykn.supabase.co",SKK="sb_publishable_iAtb7IbhMNrhZiZMhYNXMg_fB6VOTEW",L=localStorage,sess=null;try{sess=JSON.parse(L.getItem("jpa-sess"))}catch(e){}try{if(sess){if(!sess.exp){sess.exp=Date.now()+12*3600*1000;L.setItem("jpa-sess",JSON.stringify(sess))}else if(sess.exp<Date.now()){sess=null;L.removeItem("jpa-sess")}}}catch(e){}
 window.SESS=sess;window.SBU=SBU;window.SKK=SKK;
 /* ==== 2026.12.07.311: تنبيه التابات التانية + تنبيه وجود نسخة أحدث ==== */
 (function(){
@@ -353,7 +353,7 @@ function wrLeft(){var w=wrGet();var l=Math.round(((w.until||0)-Date.now())/1000)
 function wrBad(){var w=wrGet();w.n=(w.n||0)+1;if(w.n>=5){var st=Math.min(6,Math.floor(w.n/5));w.until=Date.now()+Math.min(3600,60*Math.pow(5,st-1))*1000}try{localStorage.setItem("jp-wr",JSON.stringify(w))}catch(e){}return w}
 function wrOk(){try{localStorage.removeItem("jp-wr")}catch(e){}}
 async function go(){var er=document.getElementById("je");er.textContent="";var _wl=wrLeft();if(_wl>0){er.textContent="محاولات دخول كتير غلط — استنى "+Math.ceil(_wl/60)+" دقيقة وجرب تاني";return}var ss;try{if(tab==="q"){ss={tier:"staff",q:1,uid:"",name:"استعلام",role:"staff",perms:{}}}else{var nm=tab==="m"?"المالك":document.getElementById("jn").value,pw=document.getElementById("jp").value;if(!nm.trim()||!pw){er.textContent="اكتب البيانات";return}document.getElementById("jg").disabled=true;if(tab==="m"&&pend){var p2=(document.getElementById("jq")||{}).value||"";if(pw.length<6){er.textContent="كلمة السر 6 حروف أو أرقام على الأقل";document.getElementById("jg").disabled=false;return}if(pw!==p2){er.textContent="كلمة السر مش متطابقة";document.getElementById("jg").disabled=false;return}try{await rpc("owner_setup",{p_pass:pw})}catch(x){er.textContent="مش قادر أحفظ كلمة السر. اتصل بالنت وجرب تاني";document.getElementById("jg").disabled=false;return}pend=false}ss=await login(nm,pw,tab==="m")}}catch(x){var gb=document.getElementById("jg");if(gb)gb.disabled=false;if(x==="offline"){er.textContent="أول دخول لازم يكون بنت. اتصل بالنت وجرب تاني";return}var _w=wrBad();var _lf=wrLeft();if(_lf>0){er.textContent="محاولات كتير غلط — الدخول مقفول "+Math.ceil(_lf/60)+" دقيقة. جرّب بعد كده"}else if(_w.n>=3){er.textContent="الاسم أو كلمة السر غلط — فاضل "+(5-_w.n)+" محاولة قبل ما الدخول يتقفل"}else{er.textContent="الاسم أو كلمة السر غلط"}return}
-wrOk();st.call(L,"jpa-sess",JSON.stringify(ss));try{logIt("دخول",(ss&&ss.name)||"")}catch(e){}location.reload()}
+wrOk();try{ss.exp=Date.now()+12*3600*1000}catch(e){}st.call(L,"jpa-sess",JSON.stringify(ss));try{logIt("دخول",(ss&&ss.name)||"")}catch(e){}location.reload()}
 draw()}
 if(document.body)show();else document.addEventListener("DOMContentLoaded",show)})();
 </script>
@@ -2328,7 +2328,7 @@ for(var pi=1;pi<=8;pi++){var sc=document.createElement("script");sc.src="ph"+pi+
 <script>/* قفل تلقائي: يخرج من الحساب لو الشاشة اتسابت من غير استخدام */
 (function(){var t=Date.now();
 ["click","keydown","touchstart","pointerdown","wheel"].forEach(function(e){document.addEventListener(e,function(){t=Date.now()},{passive:true})});
-setInterval(function(){try{var min=parseFloat(localStorage.getItem("jp-idle")||"15");if(!(min>0))return;if(!localStorage.getItem("jpa-sess"))return;if(Date.now()-t<min*60000)return;var mk=document.getElementById("mask");if(mk&&mk.classList.contains("on"))return;var c=document.getElementById("cart");if(c&&c.querySelector(".ln"))return;try{credClear()}catch(_){};localStorage.removeItem("jpa-sess");location.reload()}catch(e){}},8000)})();
+setInterval(function(){try{var min=parseFloat(localStorage.getItem("jp-idle")||"15");if(!(min>0))return;if(!localStorage.getItem("jpa-sess"))return;if(Date.now()-t<min*60000)return;var c=document.getElementById("cart");if(c&&c.querySelector(".ln"))return;try{logIt("قفل خمول","اتقفل بعد "+min+" دقيقة من غير لمس أو كيبورد")}catch(_){}try{credClear()}catch(_){};localStorage.removeItem("jpa-sess");location.reload()}catch(e){}},8000)})();
 </script>
 <script>/* فحص وجود نسخة أحدث من البرنامج: يقرا رقم إصدار من الموقع، ولو فيه أحدث يظهر تنبيه واضح بزرار تحميل. مفيش استبدال تلقائي للملف وهو شغال. */
 (function(){
@@ -2336,7 +2336,7 @@ document.addEventListener("click",function(e){try{var b=e.target&&e.target.close
 setTimeout(function(){try{pmFillSelects();pmTogRender()}catch(e){}},700);
 setTimeout(function(){try{pmTogRender();pmFillSelects()}catch(e){}},2500);
 setInterval(function(){try{if(document.getElementById("pmTog")&&!document.getElementById("pmTog").children.length)pmTogRender()}catch(e){}},2000);
-var APP_VER="2026.12.07.357";
+var APP_VER="2026.12.07.359";
 var VER_URL="https://gogo-trends-shop.github.io/get/ver.json";
 var GET_URL="https://gogo-trends-shop.github.io/get/";
 var seenKey="gogo-upd-seen";
